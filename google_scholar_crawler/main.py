@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,6 +11,8 @@ def fetch_author(scholar_id):
     if not scholar_id:
         raise ValueError("GOOGLE_SCHOLAR_ID is missing")
 
+    logging.basicConfig(level=logging.INFO)
+    scholarly.set_logger(True)
     scholarly.set_timeout(15)
     scholarly.set_retries(2)
     # Fill the profile in one request instead of fetching the basics twice.

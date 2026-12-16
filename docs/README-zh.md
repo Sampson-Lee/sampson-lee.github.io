@@ -38,7 +38,7 @@ AcadHomepage
 1. 配置谷歌学术引用爬虫：
     1. 在你的谷歌学术引用页面的url里找到你的谷歌学术ID：例如，在url https://scholar.google.com/citations?user=SCHOLAR_ID 中，`SCHOLAR_ID`部分即为你的谷歌学术ID。
     1. 在github本仓库页面的`Settings -> Secrets -> Actions -> New repository secret`中，添加`GOOGLE_SCHOLAR_ID`变量：`name=GOOGLE_SCHOLAR_ID`、`value=SCHOLAR_ID`。
-    1. 在仓库的 **Actions** 页面启用 **Get Citation Data**。每次推送到 `main` 分支以及每天 UTC 08:17，任务会更新已有的 `google-scholar-stats` 分支中的 `gs_data.json` 和 `gs_data_shieldsio.json`。也可以点击 **Run workflow** 手动更新。
+    1. 在仓库的 **Actions** 页面启用 **Get Citation Data**。每次推送到 `main` 分支以及每天 UTC 08:17，任务会更新已有的 `google-scholar-stats` 分支中的 `gs_data.json` 和 `gs_data_shieldsio.json`。如果当天（UTC）已更新，自动任务会跳过重复请求。点击 **Run workflow** 可手动刷新。若 Scholar 拒绝云端访问，可在本地 Python 3.13 虚拟环境中安装 `google_scholar_crawler/requirements.txt` 中的依赖，运行 `./google_scholar_crawler/refresh.sh` 更新数据分支。
 1. 使用 [favicon-generator](https://redketchup.io/favicon-generator)生成favicon（网页icon文件），并下载所有文件到`REPO/images`。
 1. 修改主页配置文件[_config.yml](../_config.yml):
     1. `title`: 主页标题

@@ -1,3 +1,4 @@
+import argparse
 import json
 import logging
 import os
@@ -64,9 +65,26 @@ def fetch_author(scholar_id):
 
 
 def main():
-    author = fetch_author(os.environ.get("GOOGLE_SCHOLAR_ID", "").strip())
-    badge = {"schemaVersion": 1, "label": "citations", "message": str(author["citedby"])}
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--if-needed", action="store_true", help="Skip an existing snapshot from today (UTC)")
+    args = cli.parse_args()
     results = Path("results")
+    snapshot = results / "gs_data.json"
+    scholar_id = os.environ.get("GOOGLE_SCHOLAR_ID", "").strip()
+    if args.if_needed and snapshot.is_file():
+        previous = json.loads(snapshot.read_text(encoding="utf-8"))
+        if not scholar_id:
+            scholar_id = previous["scholar_id"]
+        updated = datetime.fromisoformat(previous["updated"])
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=timezone.utc)
+        today = datetime.now(timezone.utc).date()
+        if previous["scholar_id"] == scholar_id and updated.astimezone(timezone.utc).date() == today:
+            print("Today's citations are already published. Skipping the Scholar request.")
+            return
+
+    author = fetch_author(scholar_id)
+    badge = {"schemaVersion": 1, "label": "citations", "message": str(author["citedby"])}
     results.mkdir(exist_ok=True)
     for filename, data in [("gs_data.json", author), ("gs_data_shieldsio.json", badge)]:
         with (results / filename).open("w", encoding="utf-8") as output:

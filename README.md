@@ -36,7 +36,7 @@ Some examples:
 1. Configure the google scholar citation crawler:
     1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
     1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Enable **Get Citation Data** in the repository’s **Actions** tab. It updates `gs_data.json` and `gs_data_shieldsio.json` on the existing `google-scholar-stats` branch on pushes to `main` and daily at 08:17 UTC. To refresh manually, choose **Run workflow**.
+    1. Enable **Get Citation Data** in the repository’s **Actions** tab. It updates `gs_data.json` and `gs_data_shieldsio.json` on the existing `google-scholar-stats` branch on pushes to `main` and daily at 08:17 UTC. Automatic runs skip a second request on the same UTC day. Choose **Run workflow** to refresh manually. If Scholar denies access from GitHub, install `google_scholar_crawler/requirements.txt` in a Python 3.13 virtual environment and run `./google_scholar_crawler/refresh.sh` locally to update the data branch.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

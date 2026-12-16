@@ -27,21 +27,25 @@ jobs:
           python-version: '3.13'
       - name: Install crawler dependencies
         run: python -m pip install -r google_scholar_crawler/requirements.txt
+      - name: Check out citation history
+        uses: actions/checkout@v6
+        with:
+          ref: google-scholar-stats
+          path: google_scholar_crawler/results
       - name: Fetch and validate citations
         timeout-minutes: 2
         working-directory: google_scholar_crawler
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
-        run: python main.py
-      - name: Check out citation history
-        uses: actions/checkout@v6
-        with:
-          ref: google-scholar-stats
-          path: stats
-      - name: Publish citation data
-        working-directory: stats
         run: |
-          cp ../google_scholar_crawler/results/gs_data{,_shieldsio}.json .
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            python main.py
+          else
+            python main.py --if-needed
+          fi
+      - name: Publish citation data
+        working-directory: google_scholar_crawler/results
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gs_data.json gs_data_shieldsio.json

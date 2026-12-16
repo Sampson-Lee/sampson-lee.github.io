@@ -3,26 +3,45 @@ import logging
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-from scholarly import scholarly
+from bs4 import BeautifulSoup
+from scholarly.author_parser import AuthorParser
+
+
+def read_page(path):
+    with urlopen("https://scholar.google.com" + path, timeout=20) as response:
+        html = response.read().decode(response.headers.get_content_charset("utf-8"))
+    soup = BeautifulSoup(html.replace("\xa0", " "), "html.parser")
+    if not soup.select_one("#gsc_prf_in") or not soup.select_one("#gsc_rsb_st"):
+        raise ValueError("Google Scholar did not return a public profile")
+    return soup
+
+
+class ProfilePages:
+    """Use scholarly's parser without its interactive browser and retry loop."""
+
+    logger = logging.getLogger(__name__)
+
+    def __init__(self, scholar_id):
+        self.profile = read_page("/citations?" + urlencode({"user": scholar_id, "hl": "en"}))
+
+    def _get_soup(self, path):
+        # Most profiles here fit on one page. Keep the parser's pagination
+        # when Scholar indicates that the public page has more publications.
+        if self.profile.select_one("#gsc_bpf_more[disabled]"):
+            return self.profile
+        return read_page(path)
 
 
 def fetch_author(scholar_id):
     if not scholar_id:
         raise ValueError("GOOGLE_SCHOLAR_ID is missing")
 
-    logging.basicConfig(level=logging.INFO)
-    scholarly.set_logger(True)
-    scholarly.set_timeout(15)
-    scholarly.set_retries(2)
-    # Fill the profile in one request instead of fetching the basics twice.
-    author = scholarly.fill(
-        {
-            "container_type": "Author",
-            "source": "AUTHOR_PROFILE_PAGE",
-            "scholar_id": scholar_id,
-            "filled": [],
-        },
+    parser = AuthorParser(ProfilePages(scholar_id))
+    author = parser.fill(
+        parser.get_author(scholar_id),
         sections=["basics", "indices", "counts", "publications"],
     )
     if author["scholar_id"] != scholar_id or not author.get("publications"):

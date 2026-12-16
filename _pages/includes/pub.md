@@ -3,7 +3,7 @@
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2026</div><img src='images/omnimmsi.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Omni-MMSI: Toward Identity-attributed Social Interaction Understanding.](https://sampson-lee.github.io/omni-mmsi-project-page/) [![](https://img.shields.io/github/stars/Sampson-Lee/OmniMMSI?style=social)](https://github.com/Sampson-Lee/OmniMMSI)<strong><span class='show_paper_citations' data='59fdU3wAAAAJ:u5HHmVD_uO8C'></span></strong> \\
+[Omni-MMSI: Toward Identity-attributed Social Interaction Understanding.](https://sampson-lee.github.io/omni-mmsi-project-page/) [![](https://img.shields.io/github/stars/Sampson-Lee/OmniMMSI?style=social)](https://github.com/Sampson-Lee/OmniMMSI) <strong><span class='show_paper_citations' data='59fdU3wAAAAJ:Tyk-4Ss8FVUC'></span></strong> \\
 **Xinpeng Li**, Bolin Lai, Hardy Chen, Shijian Deng, Cihang Xie, Yuyin Zhou, James M. Rehg, Yapeng Tian.
 
 **Omni-MMSI-R**, addressing the multimodal social interaction understanding in raw audio-video input, is a reference-guided pipeline that extracts identity-attributed cues augmented by tools and conducts chain-of-thought reasoning.
@@ -13,7 +13,7 @@
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">TMLR 2026</div><img src='images/onlinemmsi.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Towards Online Multi-Modal Social Interaction Understanding](https://sampson-lee.github.io/online-mmsi-project-page/) [![](https://img.shields.io/github/stars/Sampson-Lee/OnlineMMSI?style=social)](https://github.com/Sampson-Lee/OnlineMMSI) <strong><span class='show_paper_citations' data='59fdU3wAAAAJ:u5HHmVD_uO8C'></span></strong> \\
+[Towards Online Multi-Modal Social Interaction Understanding](https://sampson-lee.github.io/online-mmsi-project-page/) [![](https://img.shields.io/github/stars/Sampson-Lee/OnlineMMSI?style=social)](https://github.com/Sampson-Lee/OnlineMMSI) <strong><span class='show_paper_citations' data='59fdU3wAAAAJ:IjCSPb-OGe4C'></span></strong> \\
 **Xinpeng Li**, Shijian Deng, Bolin Lai, Weiguo Pian, James M. Rehg, Yapeng Tian.
 
 **Online-MMSI-VLM** is a novel framework, for the newly proposed online MMSI setting, that leverages multi-party conversation forecasting and social-aware visual prompting with multimodal large language models.
@@ -23,7 +23,7 @@
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">TMM 2025</div><img src='images/auvt.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Facial Action Units as a Joint Dataset Training Bridge for Facial Expression Recognition](https://ieeexplore.ieee.org/document/10855502) [![](https://img.shields.io/github/stars/msy1412/ABAW4?style=social)](https://github.com/msy1412/ABAW4) <strong><span class='show_paper_citations' data='59fdU3wAAAAJ:2osOgNQ5qMEC'></span></strong>\\
+[Facial Action Units as a Joint Dataset Training Bridge for Facial Expression Recognition](https://ieeexplore.ieee.org/document/10855502) [![](https://img.shields.io/github/stars/msy1412/ABAW4?style=social)](https://github.com/msy1412/ABAW4) <strong><span class='show_paper_citations' data='59fdU3wAAAAJ:zYLM7Y9cAGgC'></span></strong>\\
 Shuyi Mao, **Xinpeng Li**, Fan Zhang, Xiaojiang Peng, and Yang Yang.
 
 **AU-ViT** improves the performance of a target dataset by jointly training auxiliary datasets with off-the-shelf or pseudo AU labels.

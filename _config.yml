@@ -9,7 +9,7 @@
 title                    : "Xinpeng Li"
 # description              : "PhD student specializing in AI research."
 repository               : "Sampson-Lee/sampson-lee.github.io"
-google_scholar_stats_use_cdn : true
+google_scholar_stats_use_cdn : false
 
 # google analytics
 google_analytics_id      :  G-MFQJ3K628H # get google_analytics_id from https://analytics.google.com/analytics/
